@@ -19,7 +19,7 @@ app.get("/health", (req, res) => res.json({ ok: true }));
 // Current logged-in user + role
 app.get("/api/me", requireAuth, async (req, res) => {
   const { rows } = await pool.query(
-    `select u.id, p.role, p.full_name, u.email
+    `select u.id, p.role, p.full_name, u.email, u.created_at
        from profiles p
        join users u on u.id = p.user_id
       where p.user_id = $1`,

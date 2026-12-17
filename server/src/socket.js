@@ -12,6 +12,7 @@ export function registerSocketHandlers(io) {
     const { data, error } = await supabase.auth.getUser(token);
     if (error || !data.user) return next(new Error("Unauthorized"));
     socket.userId = data.user.id;
+    socket.data.userId = data.user.id;
     next();
   });
   io.on("connection", (socket) => {
@@ -30,10 +31,21 @@ export function registerSocketHandlers(io) {
         }
         // 1-on-1 only: room mein already 2 log hain to naya join nahi hoga
         const room = `session:${sessionId}`;
-        const inRoom = await io.in(room).fetchSockets();
-        if (inRoom.length >= 2) {
+        const sockets = await io.in(room).fetchSockets();
+
+        // Same user ka purana socket (refresh case) hata do
+        for (const s of sockets) {
+          if (s.data.userId === socket.userId) {
+            s.disconnect(true);
+          }
+        }
+
+        // Ab sirf doosre users ginein
+        const others = sockets.filter((s) => s.data.userId !== socket.userId);
+        if (others.length >= 2) {
           return ack?.({ ok: false, error: "Session is full (1-on-1 only)" });
         }
+
         socket.join(room);
         socket.data.sessionId = sessionId;
         io.to(room).emit("peer:joined", { userId: socket.userId });
