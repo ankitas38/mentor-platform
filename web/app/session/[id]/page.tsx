@@ -10,6 +10,7 @@ import CodeEditor from "@/components/CodeEditor";
 import Chat from "@/components/Chat";
 import VideoCall from "@/components/VideoCall";
 import InviteBox from "@/components/InviteBox";
+import Heartbeat from "@/components/Heartbeat";
 import SessionEndedView from "@/components/SessionEndedView";
 const LANGUAGES = ["javascript", "typescript", "python", "java", "cpp", "html", "css", "json"];
 type Me = { id: string; role: string };
@@ -120,6 +121,7 @@ function SessionPageContent() {
   return (
     <>
       <div className="session-layout">
+        <Heartbeat socket={socket} />
         <section className="session-main">
           <header className="card session-header">
             <div className="header-text">
