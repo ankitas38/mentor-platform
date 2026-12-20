@@ -91,7 +91,24 @@ export function registerSocketHandlers(io) {
       if (!sid) return;
       socket.to(`session:${sid}`).emit("webrtc:signal", { type, payload });
     });
-    // 7) Disconnect hone par doosre user ko batao
+        // 6) WebRTC signaling relay
+    socket.on("webrtc:signal", ({ type, payload } = {}) => {
+      const sid = socket.data.sessionId;
+      if (!sid) return;
+      socket.to(`session:${sid}`).emit("webrtc:signal", { type, payload });
+    });
+
+    // 7) Heartbeat: connected session ka updated_at refresh karo, taaki timeout na ho
+    socket.on("session:ping", async () => {
+      const sid = socket.data.sessionId;
+      if (!sid) return;
+      await pool.query(
+        "update sessions set updated_at = now() where id = $1 and status <> 'ended'",
+        [sid]
+      );
+    });
+
+    // 8) Disconnect hone par doosre user ko batao
     // "disconnecting" mein socket abhi bhi rooms mein hota hai
     socket.on("disconnecting", () => {
       const sid = socket.data.sessionId;

@@ -865,3 +865,31 @@ nextjs-portal {
   border-radius: 6px;
   z-index: 2;
 }
+
+/* ===== Invite box: link ek line mein, box ke andar ===== */
+.invite-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 10px;
+  margin-top: 0;
+  flex: 1;
+  min-width: 0;
+  max-width: 560px;
+  overflow: hidden;
+}
+
+.invite-link {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.invite-box .btn-small {
+  flex-shrink: 0;
+}
