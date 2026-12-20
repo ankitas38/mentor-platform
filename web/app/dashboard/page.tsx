@@ -58,7 +58,7 @@ export default function DashboardPage() {
           </div>
         </header>
         {error && <p className="error">{error}</p>}
-        <section className="card">
+         <section className="card">
           {me?.role === "mentor" && (
             <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
               <div>
@@ -71,7 +71,7 @@ export default function DashboardPage() {
             </div>
           )}
           {me?.role === "student" && (
-             <div>
+            <div>
               <h2 className="section-title">Session join karein</h2>
               <div className="row">
                 <input

@@ -2,7 +2,7 @@
 "use client";
 import { useState } from "react";
 export default function InviteBox({ link }: { link: string }) {
-  const [copied, setCopied] = useState(false);
+   const [copied, setCopied] = useState(false);
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(link);
@@ -16,7 +16,7 @@ export default function InviteBox({ link }: { link: string }) {
       textarea.remove();
     }
     setCopied(true);
-     setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2000);
   }
   return (
     <div className="invite-box" title={link}>

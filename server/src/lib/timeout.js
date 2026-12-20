@@ -8,7 +8,7 @@ export function startTimeoutWatcher(io) {
     try {
       const { rows } = await pool.query(
         `update sessions
-         set status = 'ended', ended_at = now()
+            set status = 'ended', ended_at = now()
           where status <> 'ended'
             and updated_at < now() - make_interval(mins => $1)
         returning id`,

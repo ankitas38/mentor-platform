@@ -16,7 +16,7 @@ export default function Chat({
   sessionId,
   token,
 }: {
-   socket: Socket;
+  socket: Socket;
   myId: string;
   sessionId: string;
   token: string;
@@ -25,7 +25,7 @@ export default function Chat({
   const [text, setText] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    apiFetch(`/api/sessions/${sessionId}/messages`, token)
+     apiFetch(`/api/sessions/${sessionId}/messages`, token)
       .then((rows: Message[]) => setMessages(rows))
       .catch((err) => console.error(err));
     const onMessage = (m: Message) => setMessages((prev) => [...prev, m]);
@@ -83,7 +83,7 @@ export default function Chat({
               <p>{m.content}</p>
               <time>
                 {new Date(m.created_at).toLocaleTimeString([], {
-                   hour: "2-digit",
+                  hour: "2-digit",
                   minute: "2-digit",
                 })}
               </time>
@@ -100,6 +100,6 @@ export default function Chat({
         />
         <button className="btn">Send</button>
       </form>
-    </>
+       </>
   );
 }

@@ -8,7 +8,7 @@ export function getStoredTheme(): Theme {
 // Sirf screen par apply karta hai (preview ke liye)
 export function applyTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  }
+}
 // Browser mein save karta hai aur apply bhi karta hai
 export function saveTheme(theme: Theme) {
   localStorage.setItem(STORAGE_KEY, theme);

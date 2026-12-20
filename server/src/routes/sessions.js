@@ -40,7 +40,7 @@ router.post("/:id/start", requireRole("mentor"), async (req, res) => {
     `update sessions
         set status = 'active', started_at = coalesce(started_at, now()), updated_at = now()
       where id = $1 and mentor_id = $2 and status = 'waiting'
-       returning *`,
+      returning *`,
     [req.params.id, req.user.id]
   );
   if (!rows[0]) return res.status(404).json({ error: "Cannot start this session" });
@@ -73,10 +73,10 @@ router.post("/:id/end", requireRole("mentor"), async (req, res) => {
     [req.params.id, req.user.id]
   );
   if (!rows[0]) return res.status(404).json({ error: "Session not found or already ended" });
-  req.app.get("io").to(`session:${rows[0].id}`).emit("session:ended", { reason: "mentor" });
   const room = `session:${rows[0].id}`;
-  req.app.get("io").to(room).emit("session:ended", { reason: "mentor" });
-  req.app.get("io").in(room).socketsLeave(room);
+  const io = req.app.get("io");
+  io.to(room).emit("session:ended", { reason: "mentor" });
+  io.in(room).socketsLeave(room);
   res.json(rows[0]);
 });
 // GET /api/sessions/:id/messages -> chat history (sirf participants ke liye)

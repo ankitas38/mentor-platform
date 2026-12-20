@@ -10,7 +10,7 @@ export async function requireAuth(req, res, next) {
   if (error || !data.user) {
     return res.status(401).json({ error: "Invalid or expired token" });
   }
-  req.user = { id: data.user.id, email: data.user.email };
+   req.user = { id: data.user.id, email: data.user.email };
   next();
 }
 // Allows the request only if the logged-in user has the given role

@@ -1,7 +1,6 @@
 // web/lib/api.ts
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "https://mentor-platform-st1c.onrender.com";
-
 export async function apiFetch(path: string, token: string, init: RequestInit = {}) {
   const res = await fetch(`${API_URL}${path}`, {
     ...init,

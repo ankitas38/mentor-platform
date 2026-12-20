@@ -12,7 +12,7 @@ const OPTIONS: { value: Theme; label: string; description: string }[] = [
   {
     value: "light",
     label: "Light",
-     description: "Bright aur clean look",
+    description: "Bright aur clean look",
   },
 ];
 export default function SettingsPage() {
@@ -54,7 +54,7 @@ export default function SettingsPage() {
                 type="button"
                 className={`theme-card ${theme === o.value ? "selected" : ""}`}
                 onClick={() => choose(o.value)}
-              >
+                 >
                 <div className={`theme-preview preview-${o.value}`}>
                   <div className="preview-bar" />
                   <div className="preview-body">
@@ -77,7 +77,7 @@ export default function SettingsPage() {
             <button className="btn" onClick={save}>
               Save changes
             </button>
-             </div>
+          </div>
         </section>
       </div>
     </main>

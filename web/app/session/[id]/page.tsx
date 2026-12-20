@@ -39,9 +39,9 @@ function SessionPageContent() {
           setNotice(res.error);
           setView("ended");
           return;
-        }
+           }
         setCode(res.code);
-         setLanguage(res.language);
+        setLanguage(res.language);
       });
     };
     const onDisconnect = () => setStatus("Reconnecting...");
@@ -107,13 +107,13 @@ function SessionPageContent() {
     return <SessionEndedView token={token} role={me?.role ?? "student"} notice={notice} />;
   }
   if (!socket || !me) {
-     return (
+    return (
       <main className="page-center">
         <div className="card">
           <p className="muted">{status}</p>
         </div>
       </main>
-    );
+        );
   }
   const inviteLink =
     typeof window !== "undefined" ? `${window.location.origin}/session/${id}` : "";
@@ -173,7 +173,7 @@ function SessionPageContent() {
 export default function SessionPage() {
   return (
     <Suspense
-     fallback={
+      fallback={
         <main className="page-center">
           <div className="card">
             <p className="muted">Loading session...</p>
@@ -183,5 +183,5 @@ export default function SessionPage() {
     >
       <SessionPageContent />
     </Suspense>
-  );
+  )
 }

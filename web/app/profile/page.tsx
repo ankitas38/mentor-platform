@@ -64,7 +64,7 @@ export default function ProfilePage() {
             <div className="row">
               {me && <span className="pill">{me.role}</span>}
               <span className="muted">Member since {memberSince}</span>
-               </div>
+            </div>
           </div>
           <div className="row">
             <Link href="/dashboard" className="btn btn-ghost">
@@ -95,7 +95,7 @@ export default function ProfilePage() {
           <div className="session-list">
             {sessions.slice(0, 5).map((s) => (
               <div key={s.id} className="card session-item">
-                <div>
+                 <div>
                   <p className="session-name">{s.title}</p>
                   <p className="muted">{new Date(s.created_at).toLocaleString()}</p>
                 </div>

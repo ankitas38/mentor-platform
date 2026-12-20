@@ -37,7 +37,7 @@ export default function CodeEditor({
       timer.current = null;
     }
     if (pending.current !== null) {
-      socket.emit("code:update", { code: pending.current });
+       socket.emit("code:update", { code: pending.current });
       pending.current = null;
       lastSent.current = Date.now();
     }
@@ -71,7 +71,7 @@ export default function CodeEditor({
         }}
         onChange={(next) => {
           const code = next ?? "";
-            if (code === remoteValue.current) {
+          if (code === remoteValue.current) {
             remoteValue.current = null;
             return;
           }

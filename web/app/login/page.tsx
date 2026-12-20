@@ -30,7 +30,7 @@ export default function LoginPage() {
             password,
             options: { data: { role, full_name: fullName } },
           });
-    setLoading(false);
+           setLoading(false);
     if (result.error) {
       setError(result.error.message);
       return;
@@ -62,7 +62,7 @@ export default function LoginPage() {
               required
             />
             <span className="field-label">Main hoon</span>
-             <div className="role-toggle">
+            <div className="role-toggle">
               <button
                 type="button"
                 className={role === "student" ? "active" : ""}
@@ -105,7 +105,7 @@ export default function LoginPage() {
         </button>
         <button
           type="button"
-          className="link-btn"
+           className="link-btn"
           onClick={() => setMode(mode === "login" ? "signup" : "login")}
         >
           {mode === "login" ? "New here? Sign up" : "Already have an account? Login"}
